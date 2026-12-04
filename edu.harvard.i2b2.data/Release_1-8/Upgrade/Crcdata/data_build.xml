@@ -89,9 +89,19 @@ $Id: data_build.xml,v 1.6 2010/06/01 18:13:30 rk903 Exp $
 		</sql>
 	  </target>
 	  <target name="upgrade_tables_release_1-8-2" depends="init,rebuild_procedures">
+		<!-- This upgrade installs the NIH breakdown before VISUAL_TYPE exists. -->
+		<loadfile property="crc.nih.legacy.sql" failonerror="false" quiet="true"
+			srcFile="../../NewInstall/Crcdata/${db.project}/scripts/${db.type}/crc_NIH_BREAKDOWNS_${db.type}.sql">
+			<filterchain>
+				<linecontains negate="true">
+					<contains value="/* requires VISUAL_TYPE */" />
+				</linecontains>
+			</filterchain>
+		</loadfile>
+		<property name="crc.nih.legacy.sql" value="" />
 		<sql driver="${db.driver}" url="${db.url}" userid="${db.username}" password="${db.password}" classpathref="classpath" keepformat="true" onerror="continue" print="true" delimiter=";">
 					<transaction src="./scripts/upgrade_${db.type}_1-8-2.sql" />
-			 <transaction src="../../NewInstall/Crcdata/${db.project}/scripts/${db.type}/crc_NIH_BREAKDOWNS_${db.type}.sql" />
+			 <transaction>${crc.nih.legacy.sql}</transaction>
 		</sql>
 	  </target>
 	  <target name="upgrade_tables_release_1-8-3" depends="init,rebuild_procedures">

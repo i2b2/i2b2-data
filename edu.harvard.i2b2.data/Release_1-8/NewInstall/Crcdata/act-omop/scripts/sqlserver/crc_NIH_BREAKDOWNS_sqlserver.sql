@@ -7,6 +7,7 @@ INSERT INTO QT_QUERY_RESULT_TYPE
     VISUAL_ATTRIBUTE_TYPE_ID,
     USER_ROLE_CD,
     CLASSNAME
+    , VISUAL_TYPE /* requires VISUAL_TYPE */
 )
 SELECT
     ISNULL(MAX(RESULT_TYPE_ID), 0) + 1,
@@ -16,6 +17,7 @@ SELECT
     'LA',
     NULL,
     'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSQLCountGenerator'
+    , '{"NIHENROLLTABLE": true, "NIHENROLLCSV": true}' /* requires VISUAL_TYPE */
 FROM QT_QUERY_RESULT_TYPE;
 INSERT INTO QT_BREAKDOWN_PATH (NAME, VALUE, CREATE_DATE, UPDATE_DATE, USER_ID) VALUES (N'PATIENT_NIH_ENROLLMENT_XML', N'select r.name+''-''+s.name+''-''+e.name patient_range, sum(case when p.race_cd is not null then 1 else 0 end) patient_count
 from

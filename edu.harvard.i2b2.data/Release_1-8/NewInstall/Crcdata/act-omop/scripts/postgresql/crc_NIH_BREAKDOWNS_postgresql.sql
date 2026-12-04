@@ -7,6 +7,7 @@ INSERT INTO QT_QUERY_RESULT_TYPE
     visual_attribute_type_id,
     user_role_cd,
     classname
+    , VISUAL_TYPE /* requires VISUAL_TYPE */
 )
 SELECT
     COALESCE(MAX(result_type_id), 0) + 1,
@@ -16,6 +17,7 @@ SELECT
     'LA',
     NULL,
     'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSQLCountGenerator'
+    , '{"NIHENROLLTABLE": true, "NIHENROLLCSV": true}' /* requires VISUAL_TYPE */
 FROM QT_QUERY_RESULT_TYPE;
 INSERT INTO qt_breakdown_path (name, value, create_date, update_date, user_id) VALUES ('PATIENT_NIH_ENROLLMENT_XML', $SQL$
 select r.name || '-' || s.name || '-' || e.name as patient_range,
