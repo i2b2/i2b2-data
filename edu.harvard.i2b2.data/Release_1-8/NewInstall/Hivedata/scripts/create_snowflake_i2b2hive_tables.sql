@@ -245,5 +245,40 @@ INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHA
   VALUES(70, 'T', 'IM', 'im.empi.service', 'none', NULL, NULL, NULL, 'A');
 INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
   VALUES(71, 'U', 'ONT', 'edu.harvard.i2b2.ontology.stopword', 'a,able,about,across,after,all,almost,also,am,among,an,and,any,are,as,at,be,because,been,but,by,can,cannot,could,dear,did,do,does,either,else,ever,every,for,from,get,got,had,has,have,he,her,hers,him,his,how,however,i,if,in,into,is,it,its,just,least,let,like,likely,may,me,might,most,must,my,neither,no,nor,not,of,off,often,on,only,or,other,our,own,rather,said,say,says,she,should,since,so,some,than,that,the,their,them,then,there,these,they,this,tis,to,too,twas,us,wants,was,we,were,what,when,where,which,while,who,whom,why,will,with,would,yet,you,your', NULL, NULL, NULL, 'A');
+-- CRC data export and data request params, same ids and values as create_postgresql_i2b2hive_tables.sql.
+-- Backslash is an escape character in Snowflake literals, so '\\n' and '\\t' store the two-character
+-- text \n and \t, which is what the PostgreSQL seed stores.
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(72, 'T', 'CRC', 'edu.harvard.i2b2.crc.exportcsv.defaultescapecharacter', '"', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(73, 'T', 'CRC', 'edu.harvard.i2b2.crc.exportcsv.maxfetchrows', '-1', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(74, 'T', 'CRC', 'edu.harvard.i2b2.crc.exportcsv.defaultlineend', '\\n', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(75, 'T', 'CRC', 'edu.harvard.i2b2.crc.exportcsv.defaultseperator', '\\t', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(76, 'T', 'CRC', 'edu.harvard.i2b2.crc.exportcsv.resultfetchsize', '50000', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(77, 'T', 'CRC', 'edu.harvard.i2b2.crc.exportcsv.filename', '{{{PROJECT_ID}}}/{{{QUERY_MASTER_ID}}}/{{{RESULT_INSTANCE_ID}}}_{{{RESULT_NAME}}}_{{{QUERY_STARTDATE}}}.csv', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(78, 'T', 'CRC', 'edu.harvard.i2b2.crc.exportcsv.defaultquotechar', '"', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(79, 'T', 'CRC', 'edu.harvard.i2b2.crc.exportcsv.workfolder', '/opt/dataexport/', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(80, 'T', 'CRC', 'edu.harvard.i2b2.crc.exportcsv.zipencryptmethod', 'none', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(81, 'T', 'CRC', 'edu.harvard.i2b2.crc.smtp.host', 'smtp.site.org', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(82, 'T', 'CRC', 'edu.harvard.i2b2.crc.smtp.port', '25', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(83, 'T', 'CRC', 'edu.harvard.i2b2.crc.smtp.ssl.enable', 'false', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(84, 'T', 'CRC', 'edu.harvard.i2b2.crc.smtp.auth', 'none', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(85, 'T', 'CRC', 'edu.harvard.i2b2.crc.smtp.username', 'none', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(86, 'T', 'CRC', 'edu.harvard.i2b2.crc.smtp.password', 'none', NULL, NULL, NULL, 'A');
+INSERT INTO HIVE_CELL_PARAMS(ID, DATATYPE_CD, CELL_ID, PARAM_NAME_CD, VALUE, CHANGE_DATE, ENTRY_DATE, CHANGEBY_CHAR, STATUS_CD)
+  VALUES(88, 'T', 'CRC', 'edu.harvard.i2b2.crc.smtp.enabled', 'false', NULL, NULL, NULL, 'A');
   
   

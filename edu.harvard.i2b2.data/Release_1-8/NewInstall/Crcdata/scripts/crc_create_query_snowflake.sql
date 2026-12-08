@@ -266,31 +266,73 @@ INSERT INTO QT_QUERY_STATUS_TYPE (STATUS_TYPE_ID, NAME, DESCRIPTION) VALUES
     (9,  'CANCELLED',    'CANCELLED'),
     (10, 'TIMEDOUT',     'TIMEDOUT');
 
-INSERT INTO QT_QUERY_RESULT_TYPE (RESULT_TYPE_ID, NAME, USER_ROLE_CD, DESCRIPTION, DISPLAY_TYPE_ID, VISUAL_ATTRIBUTE_TYPE_ID, CLASSNAME) VALUES
-    (1,   'PATIENTSET',                    NULL,       'Patient set',                    'LIST',   'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSetGenerator'),
-    (2,   'PATIENT_ENCOUNTER_SET',         NULL,       'Encounter set',                  'LIST',   'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultEncounterSetGenerator'),
-    (3,   'XML',                           NULL,       'Generic query result',           'CATNUM', 'LH', NULL),
-    (4,   'PATIENT_COUNT_XML',             NULL,       'Number of patients',             'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientCountGenerator'),
-    (5,   'PATIENT_GENDER_COUNT_XML',      NULL,       'Gender patient breakdown',       'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultGenerator'),
-    (6,   'PATIENT_VITALSTATUS_COUNT_XML', NULL,       'Vital Status patient breakdown', 'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultGenerator'),
-    (7,   'PATIENT_RACE_COUNT_XML',        NULL,       'Race patient breakdown',         'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultGenerator'),
-    (8,   'PATIENT_AGE_COUNT_XML',         NULL,       'Age patient breakdown',          'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultGenerator'),
-    (10,  'PATIENT_LOS_XML',              'DATA_LDS',  'Length of stay breakdown',       'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSQLCountGenerator'),
-    (11,  'PATIENT_TOP20MEDS_XML',        'DATA_LDS',  'Top 20 medications breakdown',  'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSQLCountGenerator'),
-    (12,  'PATIENT_TOP20DIAG_XML',        'DATA_LDS',  'Top 20 diagnoses breakdown',    'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSQLCountGenerator'),
-    (13,  'PATIENT_INOUT_XML',            'DATA_LDS',  'Inpatient and outpatient breakdown', 'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSQLCountGenerator'),
-    (114, 'PATIENT_DEMOGRAPHIC_REQUEST',  'DATA_LDS',  'Request Demographics Data',     'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest'),
-    (115, 'PATIENT_MEDICATION_REQUEST',   'DATA_LDS',  'Request Medication Data',       'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest'),
-    (116, 'PATIENT_PROCEDURE_REQUEST',    'DATA_LDS',  'Request Procedure Data',        'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest'),
-    (117, 'PATIENT_DIAGNOSIS_REQUEST',    'DATA_LDS',  'Request Diagnosis Data',        'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest'),
-    (118, 'PATIENT_LAB_REQUEST',          'DATA_LDS',  'Request Lab Data',              'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest'),
-    (119, 'PATIENT_DEMOGRAPHIC_CSV',      'MANAGER',   'Export Demographics Data',      'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload'),
-    (120, 'PATIENT_MEDICATION_CSV',       'MANAGER',   'Export Medication Data',        'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload'),
-    (121, 'PATIENT_PROCEDURE_CSV',        'MANAGER',   'Export Procedure Data',         'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload'),
-    (122, 'PATIENT_DIAGNOSIS_CSV',        'MANAGER',   'Export Diagnosis Data',         'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload'),
-    (123, 'PATIENT_LAB_CSV',              'MANAGER',   'Export Lab Data',               'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload'),
-    (124, 'PATIENT_MAPPING_CSV',          'MANAGER',   'Export Patient Mapping',        'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload'),
-    (126, 'PATIENT_MAPPING_REQUEST',      'DATA_LDS',  'Request Patient Mapping',      'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest');
+-- VISUAL_TYPE JSON is the same text as in crc_create_query_postgresql.sql.
+INSERT INTO QT_QUERY_RESULT_TYPE (RESULT_TYPE_ID, NAME, USER_ROLE_CD, DESCRIPTION, DISPLAY_TYPE_ID, VISUAL_ATTRIBUTE_TYPE_ID, CLASSNAME, VISUAL_TYPE) VALUES
+    (1,   'PATIENTSET',                    NULL,       'Patient set',                    'LIST',   'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSetGenerator', NULL),
+    (2,   'PATIENT_ENCOUNTER_SET',         NULL,       'Encounter set',                  'LIST',   'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultEncounterSetGenerator', NULL),
+    (3,   'XML',                           NULL,       'Generic query result',           'CATNUM', 'LH', NULL, NULL),
+    (4,   'PATIENT_COUNT_XML',             NULL,       'Number of patients',             'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientCountGenerator', '{
+    "COUNT": true
+  }'),
+    (5,   'PATIENT_GENDER_COUNT_XML',      NULL,       'Gender patient breakdown',       'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultGenerator', '{
+    "BARS": true,
+    "TABLE": true,
+    "DOWNLOAD": true
+  }'),
+    (6,   'PATIENT_VITALSTATUS_COUNT_XML', NULL,       'Vital Status patient breakdown', 'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultGenerator', '{
+    "BARS": true,
+    "TABLE": true,
+    "DOWNLOAD": true
+  }'),
+    (7,   'PATIENT_RACE_COUNT_XML',        NULL,       'Race patient breakdown',         'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultGenerator', '{
+    "BARS": true,
+    "TABLE": true,
+    "DOWNLOAD": true
+  }'),
+    (8,   'PATIENT_AGE_COUNT_XML',         NULL,       'Age patient breakdown',          'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSQLCountGenerator', '{
+    "PIECHART": true,
+    "BARS": {
+      "maxLabelLength": 15
+    },
+    "TABLE": true,
+    "DOWNLOAD": true
+  }'),
+    (10,  'PATIENT_LOS_XML',              'DATA_LDS',  'Length of stay breakdown',       'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSQLCountGenerator', '{
+    "BARS": true,
+    "TABLE": true,
+    "DOWNLOAD": true
+  }'),
+    (11,  'PATIENT_TOP20MEDS_XML',        'DATA_LDS',  'Top 20 medications breakdown',  'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSQLCountGenerator', '{
+    "BARS": true,
+    "TABLE": {
+      "forceInitialDisplay": true
+    },
+    "DOWNLOAD": true
+  }'),
+    (12,  'PATIENT_TOP20DIAG_XML',        'DATA_LDS',  'Top 20 diagnoses breakdown',    'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSQLCountGenerator', '{
+    "BARS": true,
+    "TABLE": {
+      "forceInitialDisplay": true
+    },
+    "DOWNLOAD": true
+  }'),
+    (13,  'PATIENT_INOUT_XML',            'DATA_LDS',  'Inpatient and outpatient breakdown', 'CATNUM', 'LA', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientSQLCountGenerator', '{
+    "BARS": true,
+    "TABLE": true,
+    "DOWNLOAD": true
+  }'),
+    (114, 'PATIENT_DEMOGRAPHIC_REQUEST',  'DATA_LDS',  'Request Demographics Data',     'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest', NULL),
+    (115, 'PATIENT_MEDICATION_REQUEST',   'DATA_LDS',  'Request Medication Data',       'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest', NULL),
+    (116, 'PATIENT_PROCEDURE_REQUEST',    'DATA_LDS',  'Request Procedure Data',        'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest', NULL),
+    (117, 'PATIENT_DIAGNOSIS_REQUEST',    'DATA_LDS',  'Request Diagnosis Data',        'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest', NULL),
+    (118, 'PATIENT_LAB_REQUEST',          'DATA_LDS',  'Request Lab Data',              'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest', NULL),
+    (119, 'PATIENT_DEMOGRAPHIC_CSV',      'MANAGER',   'Export Demographics Data',      'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload', NULL),
+    (120, 'PATIENT_MEDICATION_CSV',       'MANAGER',   'Export Medication Data',        'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload', NULL),
+    (121, 'PATIENT_PROCEDURE_CSV',        'MANAGER',   'Export Procedure Data',         'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload', NULL),
+    (122, 'PATIENT_DIAGNOSIS_CSV',        'MANAGER',   'Export Diagnosis Data',         'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload', NULL),
+    (123, 'PATIENT_LAB_CSV',              'MANAGER',   'Export Lab Data',               'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload', NULL),
+    (124, 'PATIENT_MAPPING_CSV',          'MANAGER',   'Export Patient Mapping',        'CATNUM', 'LH', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientDownload', NULL),
+    (126, 'PATIENT_MAPPING_REQUEST',      'DATA_LDS',  'Request Patient Mapping',      'CATNUM', 'LR', 'edu.harvard.i2b2.crc.dao.setfinder.QueryResultPatientRequest', NULL);
 
 INSERT INTO QT_PRIVILEGE (PROTECTION_LABEL_CD, DATAPROT_CD, HIVEMGMT_CD) VALUES
     ('PDO_WITHOUT_BLOB',                    'DATA_LDS',  'USER'),
