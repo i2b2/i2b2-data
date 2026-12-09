@@ -3,7 +3,7 @@
 --==============================================================
 
 ALTER TABLE QT_QUERY_RESULT_TYPE
-ADD VISUAL_TYPE VARCHAR2(4000)
+ADD VISUAL_TYPE CLOB
 ;
 
 UPDATE QT_QUERY_RESULT_TYPE
